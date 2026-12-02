@@ -6,7 +6,7 @@
 <title>Cut-Off – Painel Executivo</title>
 
 <style>
-:root{--bg:#fff;--card:#f5f7fb;--muted:#60728a;--text:#122E50;--line:#dce5ef;--good:#64E678;--royal:#2850F0;--pink:#FFD2F0;--alert-red:#a62f40;--table-head-mid:#405b78}
+:root{--bg:#fff;--card:#f5f7fb;--muted:#263b52;--text:#10263e;--line:#dce5ef;--good:#64E678;--royal:#2850F0;--pink:#FFD2F0;--alert-red:#862337;--table-head-mid:#183451}
 *{box-sizing:border-box}
 body{margin:0;font-family:Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
 .wrap{max-width:1440px;margin:0 auto;padding:26px 28px}
@@ -31,6 +31,12 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;border-bottom:1
 .mini{font-size:11px;color:var(--muted);line-height:1.5}.footer-link{margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:12px;color:var(--muted);background:#fafcff}.footer-link a{color:var(--royal);text-decoration:none;overflow-wrap:anywhere}.footer-link a:hover{text-decoration:underline}
 @media(max-width:1100px){.row{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi-value{font-size:23px}}
 @media(max-width:650px){.wrap{padding:16px}.header{grid-template-columns:100px minmax(0,1fr);gap:12px}.brand{padding-right:12px}.objective{grid-column:1/-1;text-align:left}.objective b{display:inline;margin-left:8px}h1{font-size:20px}.kpi-value{font-size:clamp(14px,3.8vw,21px)}.card{padding:12px}.grid{gap:9px}.toolbar input,.toolbar select{width:100%;min-width:0}}
+
+/* Contraste reforçado para leitura executiva */
+.kpi-title,.sub,.objective,.mini,.footer-link{color:var(--muted)}
+.sub,.mini{font-weight:500}
+.toolbar input::placeholder{color:#405369;opacity:1}
+.footer-link a{color:#1d3db9}
 </style>
 </head>
 

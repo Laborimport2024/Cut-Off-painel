@@ -2,14 +2,16 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
+
 <title>Cut-Off – Painel Executivo</title>
 
 <style>
 
 /* ==========================================
-   IDENTIDADE VISUAL LABOR – PADRÃO EXECUTIVO
+   IDENTIDADE VISUAL LABOR
    ========================================== */
 
 :root{
@@ -18,11 +20,14 @@
   --muted:#263A50;
   --text:#101E30;
   --line:#B9C7D6;
+
   --blue-dark:#122E50;
   --blue-royal:#2850F0;
   --green:#64E678;
   --pink:#FFD2F0;
+
   --alert-red:#841F2D;
+
   --table-head:#122E50;
   --table-even:#D7E0E9;
   --table-hover:#CBD6E2;
@@ -35,7 +40,7 @@
 body{
   margin:0;
   font-family:Segoe UI,Roboto,Arial,sans-serif;
-  background:var(--bg);
+  background:#FFFFFF;
   color:var(--text);
 }
 
@@ -56,14 +61,10 @@ body{
   gap:24px;
   padding:0 0 18px;
   border-bottom:1px solid var(--line);
+  background:#FFFFFF;
 }
 
-.brand{
-  display:flex;
-  align-items:center;
-  border-right:1px solid var(--line);
-  padding-right:22px;
-}
+/* LOGOTIPO LABOR */
 
 .brand{
   display:flex;
@@ -73,6 +74,19 @@ body{
   border-right:1px solid var(--line);
   padding-right:22px;
 }
+
+.brand img{
+  display:block;
+  width:126px;
+  max-width:100%;
+  height:auto;
+  background:#FFFFFF;
+  filter:none;
+  mix-blend-mode:normal;
+  opacity:1;
+}
+
+/* TÍTULO */
 
 .title-block{
   display:flex;
@@ -162,7 +176,7 @@ h1{
   white-space:nowrap;
 }
 
-/* Indicador crítico */
+/* INDICADOR CRÍTICO */
 
 #kpis .card.kpi:nth-child(4) .kpi-value{
   color:var(--alert-red);
@@ -243,7 +257,7 @@ tbody tr:last-child td{
   z-index:1;
 }
 
-/* Previsão de janeiro */
+/* PREVISÃO DE JANEIRO */
 
 #ufTable tbody td:nth-child(7){
   color:var(--alert-red);
@@ -273,12 +287,24 @@ tbody tr:last-child td{
   border-radius:999px;
 }
 
+/* RESUMO HISTÓRICO - DEGRADÊ ORIGINAL */
+
 #yearChart .bar span{
-  background:linear-gradient(90deg,#60a5fa,#22c55e);
+  background:linear-gradient(
+    90deg,
+    #60a5fa,
+    #22c55e
+  );
 }
+
+/* ENTREGAS POR REGIÃO */
 
 #regioesTable .bar{
   min-width:45px;
+}
+
+#regioesTable .bar span{
+  background:#2850B4;
 }
 
 .mini{
@@ -441,15 +467,19 @@ tbody tr:last-child td{
 
 <div class="wrap">
 
-  <!-- CABEÇALHO -->
+  <!-- ======================================
+       CABEÇALHO
+       ====================================== -->
 
   <div class="header">
 
     <div class="brand">
+
       <img
         src="./Logo Labor Import.webp"
         alt="Labor Health Supply – Uma empresa Bunzl"
       />
+
     </div>
 
     <div class="title-block">
@@ -457,31 +487,40 @@ tbody tr:last-child td{
       <h1>Cut-Off – Painel Executivo</h1>
 
       <div class="sub">
+
         Última atualização:
         <span id="updatedAt">—</span>
+
       </div>
 
     </div>
 
     <div class="objective">
+
       Objetivo:
+
       <b>R$ 8.756.000,00</b>
+
     </div>
 
   </div>
 
-  <!-- INDICADORES PRINCIPAIS -->
+  <!-- ======================================
+       INDICADORES PRINCIPAIS
+       ====================================== -->
 
   <div class="grid" id="kpis"></div>
 
   <div class="row">
 
-    <!-- HISTÓRICO -->
+    <!-- RESUMO HISTÓRICO -->
 
     <div class="card">
 
       <div class="section-title">
+
         Resumo histórico – (anos anteriores)
+
       </div>
 
       <div id="yearChart"></div>
@@ -493,7 +532,9 @@ tbody tr:last-child td{
     <div class="card region">
 
       <div class="section-title">
+
         Entregas por Região
+
       </div>
 
       <div style="overflow:auto">
@@ -501,15 +542,25 @@ tbody tr:last-child td{
         <table id="regioesTable">
 
           <thead>
+
             <tr>
+
               <th>Região</th>
+
               <th>Faturado</th>
+
               <th>Entregue</th>
+
               <th>%</th>
+
               <th>Pendente</th>
+
               <th>Prev. Dez</th>
+
               <th>Prev. Jan</th>
+
             </tr>
+
           </thead>
 
           <tbody></tbody>
@@ -522,12 +573,16 @@ tbody tr:last-child td{
 
   </div>
 
-  <!-- DETALHAMENTO POR UF -->
+  <!-- ======================================
+       DETALHAMENTO POR UF
+       ====================================== -->
 
   <div class="card" style="margin-top:14px">
 
     <div class="section-title">
+
       Detalhamento por UF
+
     </div>
 
     <div class="toolbar">
@@ -540,23 +595,33 @@ tbody tr:last-child td{
       <select id="ufSort">
 
         <option value="ValorFaturado">
+
           Ordenar por: Valor faturado
+
         </option>
 
         <option value="ValorEntregue">
+
           Ordenar por: Valor entregue
+
         </option>
 
         <option value="Pendente">
+
           Ordenar por: Pendente
+
         </option>
 
         <option value="PrevDez">
+
           Ordenar por: Previsto Dez
+
         </option>
 
         <option value="PrevJan">
+
           Ordenar por: Previsto Jan
+
         </option>
 
       </select>
@@ -566,7 +631,9 @@ tbody tr:last-child td{
         type="button"
         aria-label="Alternar direção"
       >
+
         Descendente
+
       </button>
 
     </div>
@@ -576,15 +643,25 @@ tbody tr:last-child td{
       <table id="ufTable">
 
         <thead>
+
           <tr>
+
             <th>UF</th>
+
             <th>Valor faturado</th>
+
             <th>Valor entregue</th>
+
             <th>% entregue</th>
+
             <th>Pendente</th>
+
             <th>Previsto Dez</th>
+
             <th>Previsto Jan</th>
+
           </tr>
+
         </thead>
 
         <tbody></tbody>
@@ -595,7 +672,9 @@ tbody tr:last-child td{
 
   </div>
 
-  <!-- LINK PARA PLANILHA -->
+  <!-- ======================================
+       LINK PARA PLANILHA
+       ====================================== -->
 
   <div class="footer-link">
 
@@ -608,7 +687,9 @@ tbody tr:last-child td{
       target="_blank"
       rel="noopener noreferrer"
     >
+
       Acessar base de acompanhamento – Cut-Off
+
     </a>
 
   </div>
@@ -665,6 +746,7 @@ function applyUFView(){
   filtered.sort((x,y)=>{
 
     const ax = Number(x?.[sortKey] || 0);
+
     const ay = Number(y?.[sortKey] || 0);
 
     return sortDir === 'asc'
@@ -686,14 +768,21 @@ function applyUFView(){
 async function load(){
 
   const r = await fetch(
+
     './data.json?v='+Date.now(),
+
     {cache:'no-store'}
+
   );
 
   if(!r.ok){
+
     throw new Error(
+
       'Não foi possível carregar o arquivo data.json'
+
     );
+
   }
 
   const d = await r.json();
@@ -701,10 +790,14 @@ async function load(){
   /* DATA DE ATUALIZAÇÃO */
 
   document.getElementById(
+
     'updatedAt'
+
   ).textContent = d.updated_at;
 
-  /* INDICADORES PRINCIPAIS */
+  /* ========================================
+     INDICADORES PRINCIPAIS
+     ======================================== */
 
   document.getElementById('kpis').innerHTML = [
 
@@ -733,27 +826,37 @@ async function load(){
     <div class="card kpi ${i===3?'alert':''}">
 
       <div class="kpi-title">
+
         ${k[0]}
+
       </div>
 
       <div class="kpi-value">
+
         ${brl(k[1])}
+
       </div>
 
     </div>
 
   `).join('');
 
-  /* HISTÓRICO DE DEZEMBRO */
+  /* ========================================
+     HISTÓRICO DE DEZEMBRO
+     ======================================== */
 
   document.getElementById(
+
     'yearChart'
+
   ).innerHTML = d.historico_dezembro.map(a=>{
 
     const total = a.entregue + a.nao_entregue;
 
     const w = total
+
       ? (a.entregue/total)*100
+
       : 0;
 
     return `
@@ -761,17 +864,23 @@ async function load(){
       <div style="margin-bottom:12px">
 
         <b style="color:#122E50;font-size:13px">
+
           ${a.ano}
+
         </b>
 
         <div class="bar">
+
           <span style="width:${w}%"></span>
+
         </div>
 
         <div class="mini">
 
           Entregue ${brl(a.entregue)}
+
           • Não entregue ${brl(a.nao_entregue)}
+
           • Total ${brl(total)}
 
         </div>
@@ -782,14 +891,20 @@ async function load(){
 
   }).join('');
 
-  /* ENTREGAS POR REGIÃO */
+  /* ========================================
+     ENTREGAS POR REGIÃO
+     ======================================== */
 
   document.querySelector(
+
     '#regioesTable tbody'
+
   ).innerHTML = d.regioes.map(r=>{
 
     const p = r.valor_faturado
+
       ? r.valor_entregue/r.valor_faturado
+
       : 0;
 
     return `
@@ -797,40 +912,57 @@ async function load(){
       <tr>
 
         <td>
+
           <b>${r.regiao}</b>
+
         </td>
 
         <td>
+
           ${brl(r.valor_faturado)}
+
         </td>
 
         <td>
+
           ${brl(r.valor_entregue)}
+
         </td>
 
         <td>
 
           ${pct(
+
             r.valor_entregue,
+
             r.valor_faturado
+
           )}
 
           <div class="bar">
+
             <span style="width:${p*100}%"></span>
+
           </div>
 
         </td>
 
         <td>
+
           ${brl(r.valor_pendente)}
+
         </td>
 
         <td>
+
           ${brl(r.previsto_dez)}
+
         </td>
 
         <td>
+
           ${brl(r.previsto_jan)}
+
         </td>
 
       </tr>
@@ -854,40 +986,59 @@ async function load(){
 function renderUFTable(data){
 
   document.querySelector(
+
     '#ufTable tbody'
+
   ).innerHTML = data.map(u=>`
 
     <tr>
 
       <td>
+
         <b>${u.UF}</b>
+
       </td>
 
       <td>
+
         ${brl(u.ValorFaturado)}
+
       </td>
 
       <td>
+
         ${brl(u.ValorEntregue)}
+
       </td>
 
       <td>
+
         ${pct(
+
           u.ValorEntregue,
+
           u.ValorFaturado
+
         )}
+
       </td>
 
       <td>
+
         ${brl(u.Pendente)}
+
       </td>
 
       <td>
+
         ${brl(u.PrevDez)}
+
       </td>
 
       <td>
+
         ${brl(u.PrevJan)}
+
       </td>
 
     </tr>
@@ -923,17 +1074,25 @@ document.addEventListener('change',e=>{
 });
 
 document.getElementById(
+
   'ufDir'
+
 ).addEventListener('click',()=>{
 
   sortDir = sortDir === 'desc'
+
     ? 'asc'
+
     : 'desc';
 
   document.getElementById(
+
     'ufDir'
+
   ).textContent = sortDir === 'desc'
+
     ? 'Descendente'
+
     : 'Ascendente';
 
   applyUFView();
@@ -947,7 +1106,9 @@ document.getElementById(
 load().catch(err=>{
 
   document.getElementById(
+
     'updatedAt'
+
   ).textContent = 'Erro ao carregar dados';
 
   console.error(err);

@@ -6,196 +6,31 @@
 <title>Cut-Off – Painel Executivo</title>
 
 <style>
-  :root {
-    --bg:#0b1020;
-    --card:#121a33;
-    --muted:#9aa4c0;
-    --text:#e9ecf5;
-    --line:#243055;
-    --good:#22c55e;
-
-    /* Novos tons executivos */
-    --ink:#0b1b3a;         /* azul escuro p/ texto em cards claros */
-    --whiteCard:#ffffff;   /* fundo KPI */
-    --regionCard:#0f2a53;  /* destaque regiões */
-    --regionLine:rgba(255,255,255,.10);
-
-    /* Cabeçalhos (um pouco mais escuros que antes, sem superar os valores) */
-    --table-head-mid:#8f9ac2;
-
-    /* Vermelho executivo que conversa com o azul */
-    --alert-red:#c0362c;
-  }
-
-  *{box-sizing:border-box}
-  body{
-    margin:0;
-    font-family:Segoe UI,Roboto,Arial,sans-serif;
-    background:linear-gradient(180deg,var(--bg),#070a14);
-    color:var(--text)
-  }
-  .wrap{max-width:1200px;margin:0 auto;padding:24px}
-
-  h1{margin:0;font-size:22px}
-  .sub{color:var(--muted);font-size:12px;margin-top:6px}
-
-  /* =========================
-     HEADER (TÍTULO + OBJETIVO)
-     ========================= */
-  .header{
-    display:flex;
-    align-items:baseline;
-    justify-content:space-between;
-    gap:12px;
-    flex-wrap:wrap;
-  }
-  .objective{
-    font-size:12px;
-    color:var(--muted);
-    white-space:nowrap;
-  }
-  .objective b{
-    color:#d8ddf0;
-    font-weight:700;
-  }
-
-  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
-
-  .card{
-    background:rgba(18,26,51,.92);
-    border:1px solid rgba(36,48,85,.8);
-    border-radius:14px;
-    padding:14px;
-    box-shadow:0 10px 24px rgba(0,0,0,.25)
-  }
-
-  /* KPI destacado (fundo branco) */
-  .card.kpi{
-    background:var(--whiteCard);
-    border:1px solid rgba(255,255,255,.35);
-    box-shadow:0 14px 30px rgba(0,0,0,.28);
-  }
-  .card.kpi .kpi-title{color:rgba(11,27,58,.65)}
-  .card.kpi .kpi-value{color:var(--ink)}
-
-  /* 🔴 KPI 4 (Entrega prevista – Jan) em vermelho */
-  #kpis .card.kpi:nth-child(4) .kpi-title,
-  #kpis .card.kpi:nth-child(4) .kpi-value{
-    color:var(--alert-red);
-  }
-
-  /* Card destaque por região */
-  .card.region{
-    background:linear-gradient(180deg, rgba(21,60,120,.45), rgba(15,42,83,.92));
-    border:1px solid var(--regionLine);
-  }
-  .card.region .section-title{color:#eaf0ff}
-  .card.region table th,
-  .card.region table td{
-    border-bottom:1px solid var(--regionLine);
-  }
-
-  .kpi-title{color:var(--muted);font-size:12px}
-  .kpi-value{font-size:22px;margin-top:8px;font-weight:800; letter-spacing:.2px}
-
-  .row{
-    display:grid;
-    grid-template-columns:1fr 1.4fr;
-    gap:12px;
-    margin-top:12px
-  }
-
-  @media (max-width:980px){
-    .grid{grid-template-columns:repeat(2,1fr)}
-    .row{grid-template-columns:1fr}
-  }
-
-  .section-title{margin:0 0 8px 0;font-size:14px;color:#d8ddf0}
-
-  table{width:100%;border-collapse:collapse}
-  th,td{
-    padding:8px;
-    border-bottom:1px solid rgba(36,48,85,.8);
-    font-size:12px
-  }
-  th{color:#cfd6f3;text-align:left}
-
-  .bar{
-    height:8px;
-    background:#0f1730;
-    border-radius:999px;
-    overflow:hidden
-  }
-  .bar span{
-    display:block;
-    height:100%;
-    background:linear-gradient(90deg,#60a5fa,var(--good))
-  }
-
-  .toolbar{
-    display:flex;
-    gap:10px;
-    margin-bottom:8px;
-    flex-wrap:wrap;
-    align-items:center
-  }
-
-  .toolbar input,
-  .toolbar select,
-  .toolbar button{
-    background:#0f1730;
-    border:1px solid var(--line);
-    color:var(--text);
-    padding:8px 10px;
-    border-radius:8px;
-    font-size:12px;
-  }
-
-  .toolbar input{width:200px}
-  .toolbar select{min-width:220px}
-  .toolbar button{
-    cursor:pointer;
-    user-select:none;
-  }
-  .toolbar button:hover{filter:brightness(1.08)}
-
-  .mini{font-size:11px;color:var(--muted);line-height:1.35}
-
-  /* 🔗 Link final */
-  .footer-link{
-    margin-top:16px;
-    padding:12px 14px;
-    border:1px dashed var(--line);
-    border-radius:12px;
-    font-size:12px;
-    color:var(--muted)
-  }
-  .footer-link a{
-    color:#93c5fd;
-    text-decoration:none;
-    word-break:break-all
-  }
-  .footer-link a:hover{ text-decoration:underline }
-
-  /* =========================
-     AJUSTES DE CABEÇALHO (UF)
-     ========================= */
-
-  /* Cabeçalhos numéricos – mais escuros, mas abaixo dos valores */
-  #ufTable thead th:nth-child(2),
-  #ufTable thead th:nth-child(3),
-  #ufTable thead th:nth-child(5),
-  #ufTable thead th:nth-child(6){
-    color:var(--table-head-mid);
-    font-weight:600;
-  }
-
-  /* 🔴 Coluna Previsto Jan (UF): título + valores em vermelho */
-  #ufTable thead th:nth-child(7),
-  #ufTable tbody td:nth-child(7){
-    color:var(--alert-red);
-    font-weight:600;
-  }
+:root{--bg:#fff;--card:#f5f7fb;--muted:#60728a;--text:#122E50;--line:#dce5ef;--good:#64E678;--royal:#2850F0;--pink:#FFD2F0;--alert-red:#a62f40;--table-head-mid:#405b78}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:1440px;margin:0 auto;padding:26px 28px}
+.header{display:grid;grid-template-columns:155px minmax(0,1fr) auto;align-items:center;gap:24px;padding:0 0 18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;border-right:1px solid var(--line);padding-right:22px}.brand img{display:block;width:126px;max-width:100%;height:auto}
+h1{margin:0;font-size:25px;letter-spacing:-.45px;line-height:1.25}.sub{color:var(--muted);font-size:12px;margin-top:6px}
+.objective{font-size:12px;color:var(--muted);white-space:nowrap;text-align:right;background:#f0f5ff;border:1px solid #dce5fa;padding:12px 16px;border-radius:10px}.objective b{display:block;color:var(--text);font-size:19px;margin-top:3px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:17px;box-shadow:0 3px 10px rgba(18,46,80,.04)}
+.card.kpi{background:#f5f8ff;border-top:3px solid var(--royal)}
+#kpis .card.kpi:nth-child(2){background:#f2fbf4;border-top-color:var(--good)}
+#kpis .card.kpi:nth-child(3){background:#f5f7fb;border-top-color:#8ea5ce}
+#kpis .card.kpi:nth-child(4){background:#fff6fb;border-top-color:var(--pink)}
+#kpis .card.kpi:nth-child(4) .kpi-value{color:var(--alert-red)}
+.kpi-title{color:var(--muted);font-size:12px;font-weight:600}.kpi-value{font-size:clamp(17px,1.65vw,24px);margin-top:9px;font-weight:750;letter-spacing:-.3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:14px;margin-top:14px}
+.card.region{background:#f0f5ff}.section-title{margin:0 0 12px;font-size:15px;font-weight:700;color:var(--text)}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;border-bottom:1px solid var(--line);font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}th{color:var(--table-head-mid);text-align:left;font-weight:650;background:#eaf0f8}th:not(:first-child),td:not(:first-child){text-align:right}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#e9efff}
+#ufTable thead th{position:sticky;top:0;z-index:1}#ufTable thead th:nth-child(7),#ufTable tbody td:nth-child(7){color:var(--alert-red);font-weight:600}
+.bar{height:8px;background:#dce5ef;border-radius:999px;overflow:hidden;margin:5px 0}.bar span{display:block;height:100%;background:var(--royal);border-radius:999px}#yearChart .bar span{background:#36b95b}#regioesTable .bar{min-width:45px}
+.toolbar{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;align-items:center}.toolbar input,.toolbar select,.toolbar button{background:#fff;border:1px solid #ccd9ea;color:var(--text);padding:9px 11px;border-radius:7px;font-size:12px}.toolbar input{width:200px}.toolbar select{min-width:220px}.toolbar button{cursor:pointer;user-select:none}.toolbar button:hover{background:#eaf0ff}.toolbar :focus-visible{outline:2px solid var(--royal);outline-offset:2px}
+.mini{font-size:11px;color:var(--muted);line-height:1.5}.footer-link{margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:12px;color:var(--muted);background:#fafcff}.footer-link a{color:var(--royal);text-decoration:none;overflow-wrap:anywhere}.footer-link a:hover{text-decoration:underline}
+@media(max-width:1100px){.row{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi-value{font-size:23px}}
+@media(max-width:650px){.wrap{padding:16px}.header{grid-template-columns:100px minmax(0,1fr);gap:12px}.brand{padding-right:12px}.objective{grid-column:1/-1;text-align:left}.objective b{display:inline;margin-left:8px}h1{font-size:20px}.kpi-value{font-size:clamp(14px,3.8vw,21px)}.card{padding:12px}.grid{gap:9px}.toolbar input,.toolbar select{width:100%;min-width:0}}
 </style>
 </head>
 
@@ -203,11 +38,10 @@
 <div class="wrap">
 
   <div class="header">
-    <h1>Cut-Off – Painel Executivo</h1>
+    <div class="brand"><img src="data:image/webp;base64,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" alt="Labor Health Supply – Uma empresa Bunzl"></div>
+    <div class="title-block"><h1>Cut-Off – Painel Executivo</h1><div class="sub">Última atualização: <span id="updatedAt">—</span></div></div>
     <div class="objective">Objetivo: <b>R$ 8.756.000,00</b></div>
   </div>
-
-  <div class="sub">Última atualização: <span id="updatedAt">—</span></div>
 
   <!-- KPIs -->
   <div class="grid" id="kpis"></div>
@@ -294,6 +128,110 @@
 
 </div>
 
+<script type="application/json" id="localData">
+{
+  "updated_at": "02/01/2026 12:41",
+  "kpis": {
+    "valor_faturado_dez": 10943369.06,
+    "valor_entregue_dez": 9067950.34,
+    "nao_expedido": 262908.18,
+    "nao_entregue": 1612510.54
+  },
+  "historico_dezembro": [
+    {
+      "ano": 2022,
+      "entregue": 10469569.79,
+      "nao_entregue": 5096668.33
+    },
+    {
+      "ano": 2023,
+      "entregue": 10181904.23,
+      "nao_entregue": 3484653.45
+    },
+    {
+      "ano": 2024,
+      "entregue": 8442427.58,
+      "nao_entregue": 2206276.57
+    },
+    {
+      "ano": 2025,
+      "entregue": 9067950.34,
+      "nao_entregue": 1875418.72
+    }
+  ],
+  "regioes": [
+    {
+      "regiao": "Sudeste",
+      "valor_faturado": 4591139.14,
+      "valor_entregue": 4218188.48,
+      "valor_pendente": 372950.66,
+      "previsto_dez": 77433.47,
+      "previsto_jan": 294521.88
+    },
+    {
+      "regiao": "Nordeste",
+      "valor_faturado": 3020801.44,
+      "valor_entregue": 2041087.28,
+      "valor_pendente": 979714.16,
+      "previsto_dez": 44006.66,
+      "previsto_jan": 810141.18
+    },
+    {
+      "regiao": "Sul",
+      "valor_faturado": 958573.92,
+      "valor_entregue": 929185.9,
+      "valor_pendente": 29388.02,
+      "previsto_dez": 19509.3,
+      "previsto_jan": 9878.72
+    },
+    {
+      "regiao": "Centro-Oeste",
+      "valor_faturado": 1119041.84,
+      "valor_entregue": 1015699.01,
+      "valor_pendente": 103342.83,
+      "previsto_dez": 23093.4,
+      "previsto_jan": 80249.43
+    },
+    {
+      "regiao": "Norte",
+      "valor_faturado": 1253812.72,
+      "valor_entregue": 863789.67,
+      "valor_pendente": 390023.05,
+      "previsto_dez": 17146.75,
+      "previsto_jan": 236529.75
+    }
+  ],
+  "uf": [
+    { "UF": "SP", "ValorFaturado": 3319414.43, "ValorEntregue": 3125016.92, "Pendente": 194397.51, "PrevDez": 12803.93, "PrevJan": 181593.58 },
+    { "UF": "MG", "ValorFaturado": 669563.14, "ValorEntregue": 530575.85, "Pendente": 138987.29, "PrevDez": 59556.59, "PrevJan": 79430.7 },
+    { "UF": "PR", "ValorFaturado": 611949.21, "ValorEntregue": 599252.45, "Pendente": 12696.76, "PrevDez": 5118.31, "PrevJan": 7578.45 },
+    { "UF": "RJ", "ValorFaturado": 489656.2, "ValorEntregue": 455469.91, "Pendente": 33190.98, "PrevDez": 1585.74, "PrevJan": 31605.24 },
+    { "UF": "GO", "ValorFaturado": 918440.53, "ValorEntregue": 834507.2, "Pendente": 83933.33, "PrevDez": 13416.65, "PrevJan": 70516.68 },
+    { "UF": "BA", "ValorFaturado": 1094191.77, "ValorEntregue": 806002.97, "Pendente": 166346.85, "PrevDez": 3031.34, "PrevJan": 163315.51 },
+    { "UF": "RN", "ValorFaturado": 397029.08, "ValorEntregue": 208809.85, "Pendente": 185702.89, "PrevDez": 6085.73, "PrevJan": 179617.16 },
+    { "UF": "SC", "ValorFaturado": 202170.48, "ValorEntregue": 192725.89, "Pendente": 9444.59, "PrevDez": 7144.32, "PrevJan": 2300.27 },
+    { "UF": "RS", "ValorFaturado": 144454.23, "ValorEntregue": 137207.56, "Pendente": 7246.67, "PrevDez": 7246.67, "PrevJan": 0 },
+    { "UF": "MA", "ValorFaturado": 297788.95, "ValorEntregue": 204693.71, "Pendente": 93095.24, "PrevDez": 21111.28, "PrevJan": 71983.96 },
+    { "UF": "ES", "ValorFaturado": 112505.37, "ValorEntregue": 107125.8, "Pendente": 5379.57, "PrevDez": 3487.21, "PrevJan": 1892.36 },
+    { "UF": "MT", "ValorFaturado": 85957.43, "ValorEntregue": 76849.81, "Pendente": 9107.62, "PrevDez": 9107.62, "PrevJan": 0 },
+    { "UF": "PA", "ValorFaturado": 432898.08, "ValorEntregue": 347868.21, "Pendente": 85029.87, "PrevDez": 11612.33, "PrevJan": 73417.54 },
+    { "UF": "DF", "ValorFaturado": 84960.49, "ValorEntregue": 81537.87, "Pendente": 3422.62, "PrevDez": 0, "PrevJan": 3422.62 },
+    { "UF": "PE", "ValorFaturado": 191708.42, "ValorEntregue": 164394.2, "Pendente": 27314.22, "PrevDez": 7723.79, "PrevJan": 19590.43 },
+    { "UF": "CE", "ValorFaturado": 366185.56, "ValorEntregue": 196220.03, "Pendente": 169965.53, "PrevDez": 2054.88, "PrevJan": 167910.65 },
+    { "UF": "AP", "ValorFaturado": 77641.73, "ValorEntregue": 40800.57, "Pendente": 36841.16, "PrevDez": 3116.5, "PrevJan": 33724.66 },
+    { "UF": "PI", "ValorFaturado": 238392.7, "ValorEntregue": 209657.49, "Pendente": 27527.18, "PrevDez": 0, "PrevJan": 27527.18 },
+    { "UF": "AL", "ValorFaturado": 16028.78, "ValorEntregue": 6771.71, "Pendente": 9257.07, "PrevDez": 3999.64, "PrevJan": 5257.43 },
+    { "UF": "SE", "ValorFaturado": 120398.36, "ValorEntregue": 104672.44, "Pendente": 15725.92, "PrevDez": 0, "PrevJan": 15725.92 },
+    { "UF": "PB", "ValorFaturado": 299077.82, "ValorEntregue": 139864.88, "Pendente": 159212.94, "PrevDez": 0, "PrevJan": 159212.94 },
+    { "UF": "AM", "ValorFaturado": 542476.15, "ValorEntregue": 340372.38, "Pendente": 65757.22, "PrevDez": 2417.92, "PrevJan": 63339.3 },
+    { "UF": "TO", "ValorFaturado": 66809.61, "ValorEntregue": 58588.38, "Pendente": 8221.23, "PrevDez": 0, "PrevJan": 8221.23 },
+    { "UF": "MS", "ValorFaturado": 29683.39, "ValorEntregue": 22804.13, "Pendente": 6879.26, "PrevDez": 569.13, "PrevJan": 6310.13 },
+    { "UF": "RO", "ValorFaturado": 99208.12, "ValorEntregue": 60798.78, "Pendente": 38409.34, "PrevDez": 0, "PrevJan": 38409.34 },
+    { "UF": "RR", "ValorFaturado": 7018.64, "ValorEntregue": 7018.64, "Pendente": 0, "PrevDez": 0, "PrevJan": 0 },
+    { "UF": "AC", "ValorFaturado": 27760.39, "ValorEntregue": 8342.71, "Pendente": 19417.68, "PrevDez": 0, "PrevJan": 19417.68 }
+  ]
+}
+</script>
 <script>
 const brl=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const pct=(a,b)=>b?((a/b)*100).toFixed(2).replace('.',',')+'%':'0,00%';
@@ -318,8 +256,14 @@ function applyUFView(){
 }
 
 async function load(){
-  const r=await fetch('./data.json?v='+Date.now(),{cache:'no-store'});
-  const d=await r.json();
+  let d;
+  if (location.protocol === 'file:') {
+    d = JSON.parse(document.getElementById('localData').textContent);
+  } else {
+    const r=await fetch('./data.json?v='+Date.now(),{cache:'no-store'});
+    if (!r.ok) throw new Error('Não foi possível carregar data.json');
+    d=await r.json();
+  }
 
   document.getElementById('updatedAt').textContent=d.updated_at;
 
@@ -406,7 +350,7 @@ document.getElementById('ufDir').addEventListener('click',()=>{
   applyUFView();
 });
 
-load();
+load().catch(err => { document.getElementById('updatedAt').textContent = 'Erro ao carregar dados'; console.error(err); });
 </script>
 </body>
 </html>
